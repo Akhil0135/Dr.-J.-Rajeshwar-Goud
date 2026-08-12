@@ -1,0 +1,3258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ECE Farewell — Dr. J. Rajeshwar Goud</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#020608;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+#world{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 50% 35%,#0b2832 0%,#041015 34%,#020608 78%);
+}
+
+#world:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(rgba(120,200,220,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(120,200,220,.025) 1px,transparent 1px);
+    background-size:55px 55px;
+    animation:gridMove 18s linear infinite;
+}
+
+@keyframes gridMove{
+    from{transform:translate(0,0)}
+    to{transform:translate(-55px,-55px)}
+}
+
+#vignette{
+    position:fixed;
+    inset:0;
+    z-index:40;
+    pointer-events:none;
+    background:radial-gradient(circle,transparent 20%,rgba(0,0,0,.78) 100%);
+}
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+#intro{
+    position:fixed;
+    inset:0;
+    z-index:900;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+        radial-gradient(circle,#173b46 0%,#061218 45%,#020608 90%);
+    transition:1s;
+}
+
+#intro.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.introSmall{
+    color:#d9a15d;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:6px;
+}
+
+.introTitle{
+    margin:24px 0;
+    font-size:clamp(70px,12vw,150px);
+    line-height:.76;
+    letter-spacing:-9px;
+    font-weight:950;
+}
+
+.introTitle span{
+    color:#d9a15d;
+}
+
+.introText{
+    max-width:620px;
+    margin:25px auto 35px;
+    color:#9ba8ac;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.startBtn,
+.continueBtn,
+.replayBtn{
+    border:0;
+    border-radius:6px;
+    padding:14px 24px;
+    background:#fff;
+    color:#061016;
+    font-size:9px;
+    font-weight:950;
+    letter-spacing:2px;
+    transition:.25s;
+}
+
+.startBtn:hover,
+.continueBtn:hover,
+.replayBtn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 35px rgba(255,255,255,.16);
+}
+
+/* =========================================================
+   HUD
+========================================================= */
+
+#top{
+    position:fixed;
+    top:9px;
+    left:20px;
+    right:20px;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    color:#64757b;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:3px;
+    pointer-events:none;
+}
+
+#phaseWord{
+    position:fixed;
+    top:55px;
+    left:50%;
+    width:90%;
+    z-index:110;
+    text-align:center;
+    transform:translateX(-50%) translateY(-15px);
+    opacity:0;
+    transition:.7s;
+    pointer-events:none;
+}
+
+#phaseWord.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+#phaseSmall{
+    color:#d9a15d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+#phaseMain{
+    margin-top:8px;
+    font-size:clamp(21px,3vw,36px);
+    font-weight:950;
+    letter-spacing:5px;
+}
+
+#phaseLine{
+    width:0;
+    height:1px;
+    margin:11px auto;
+    background:#d9a15d;
+    transition:1s;
+}
+
+#phaseWord.show #phaseLine{
+    width:150px;
+}
+
+/* =========================================================
+   CLEAN PHASE TRANSITIONS
+   The global phase title/line overlays are disabled because
+   each phase has its own dedicated visual title. This prevents
+   duplicate headings and stray horizontal lines appearing after
+   an answer while transitioning to the next phase.
+========================================================= */
+#phaseWord,
+#phaseReveal{
+    display:none !important;
+}
+
+#hud{
+    position:fixed;
+    bottom:17px;
+    left:50%;
+    z-index:120;
+    transform:translateX(-50%);
+    padding:9px 17px;
+    border:1px solid #ffffff18;
+    border-radius:20px;
+    background:#0009;
+    color:#718187;
+    font-size:8px;
+    letter-spacing:2px;
+    opacity:0;
+    transition:.5s;
+}
+
+#hud.show{
+    opacity:1;
+}
+
+/* =========================================================
+   PIXEL TRANSITION
+========================================================= */
+
+#pixelTransition{
+    position:fixed;
+    inset:0;
+    z-index:1100;
+    background:#020608;
+    opacity:0;
+    pointer-events:none;
+}
+
+#pixelTransition.active{
+    opacity:1;
+}
+
+.pixel{
+    position:absolute;
+    width:7px;
+    height:7px;
+    background:#9fe4ef;
+    box-shadow:0 0 12px #9fe4ef;
+    opacity:0;
+    transition:.45s;
+}
+
+
+.departmentBrand{
+    color:#d9a15d;
+    text-shadow:0 0 10px rgba(217,161,93,.35);
+    font-weight:950;
+    letter-spacing:3.5px;
+}
+
+.departmentHighlight{
+    display:inline-block;
+    color:#f4c85c;
+    text-shadow:0 0 10px rgba(244,200,92,.28);
+}
+
+/* =========================================================
+   PHASE REVEAL
+========================================================= */
+
+#phaseReveal{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+}
+
+#phaseReveal.show{
+    animation:phaseReveal 1.25s forwards;
+}
+
+.phaseRevealSmall{
+    color:#d9a15d;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:6px;
+}
+
+.phaseRevealTitle{
+    margin:17px 0;
+    font-size:clamp(42px,8vw,95px);
+    font-weight:950;
+    letter-spacing:-5px;
+}
+
+.phaseRevealLine{
+    width:170px;
+    height:1px;
+    margin:auto;
+    background:#d9a15d;
+}
+
+@keyframes phaseReveal{
+    0%{
+        opacity:0;
+        transform:scale(1.06);
+    }
+    25%{opacity:1}
+    70%{opacity:1}
+    100%{
+        opacity:0;
+        transform:scale(.97);
+    }
+}
+
+/* =========================================================
+   COMMON INTERFACE
+========================================================= */
+
+.interface{
+    position:fixed;
+    left:4vw;
+    top:50%;
+    width:min(58vw,760px);
+    transform:translateY(-50%);
+    z-index:80;
+    opacity:0;
+    visibility:hidden;
+    transition:.6s;
+}
+
+.interface.show{
+    opacity:1;
+    visibility:visible;
+}
+
+/* =========================================================
+   QUESTION PANEL
+========================================================= */
+
+/* =========================================================
+   QUESTION PHASE TITLE — TOP CENTER
+========================================================= */
+
+#questionPhaseTitle{
+    position:fixed;
+    top:5.5vh;
+    left:50%;
+    transform:translateX(-50%) translateY(-8px);
+    z-index:170;
+    width:min(90vw,900px);
+    text-align:center;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .45s ease, transform .45s ease;
+}
+
+#questionPhaseTitle.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateX(-50%) translateY(0);
+}
+
+.questionPhaseKicker{
+    display:block;
+    margin-bottom:9px;
+    color:#8d999d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+.questionPhaseName{
+    display:block;
+    color:#d9a15d;
+    font-size:clamp(18px,2vw,28px);
+    font-weight:950;
+    letter-spacing:7px;
+    line-height:1;
+    text-shadow:0 0 22px #d9a15d22;
+}
+
+#panel{
+    position:fixed;
+    right:3.5vw;
+    bottom:5vh;
+    width:min(420px,38vw);
+    max-height:75vh;
+    overflow:auto;
+    z-index:150;
+    padding:24px;
+    border:1px solid #ffffff18;
+    border-left:3px solid #d9a15d;
+    border-radius:8px;
+    background:rgba(3,10,15,.96);
+    backdrop-filter:blur(18px);
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(30px);
+    transition:.55s;
+}
+
+#panel.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateX(0);
+}
+
+.panelSmall{
+    color:#d9a15d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+#panelTitle{
+    margin:10px 0;
+    font-size:clamp(22px,3vw,36px);
+    line-height:.95;
+}
+
+#panelText{
+    color:#a5afb2;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.option{
+    width:100%;
+    display:block;
+    margin-top:8px;
+    padding:12px;
+    border:1px solid #ffffff18;
+    border-radius:6px;
+    background:#ffffff04;
+    color:#fff;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:.7px;
+    text-align:left;
+    transition:.2s;
+}
+
+.option:hover{
+    border-color:#d9a15d;
+    background:#d9a15d12;
+    transform:translateX(-2px);
+}
+
+#feedback{
+    min-height:20px;
+    margin-top:12px;
+    color:#7ce0a9;
+    font-size:10px;
+    font-weight:900;
+}
+
+/* =========================================================
+   PHASE 1 — COMMUNICATION
+========================================================= */
+
+.node{
+    position:absolute;
+    top:100px;
+    width:110px;
+    height:75px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    border:1px solid #9fe4ef55;
+    border-radius:8px;
+    background:#06151bee;
+    color:#bdebf1;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+#sender{left:0}
+#channel{left:42%}
+#receiver{right:0}
+
+.signalLine{
+    position:absolute;
+    top:136px;
+    height:2px;
+    background:#9fe4ef44;
+}
+
+#signalLine1{
+    left:110px;
+    right:58%;
+}
+
+#signalLine2{
+    left:50%;
+    right:110px;
+}
+
+#signalDot{
+    position:absolute;
+    left:110px;
+    top:131px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#9fe4ef;
+    box-shadow:0 0 22px #9fe4ef;
+    opacity:0;
+}
+
+#signalDot.active{
+    opacity:1;
+    animation:travel 2.2s linear infinite;
+}
+
+@keyframes travel{
+    0%{left:110px}
+    48%{left:42%}
+    52%{left:50%}
+    90%{left:calc(100% - 120px)}
+    100%{left:calc(100% - 110px)}
+}
+
+/* =========================================================
+   CRO
+========================================================= */
+
+.croBody{
+    padding:25px;
+    border-radius:12px;
+    background:linear-gradient(145deg,#293337,#10171b);
+    box-shadow:0 35px 90px #000a;
+}
+
+.croScreen{
+    position:relative;
+    height:280px;
+    overflow:hidden;
+    border:10px solid #171d20;
+    border-radius:5px;
+    background:#06161a;
+}
+
+.croGrid{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(#65b1bc22 1px,transparent 1px),
+        linear-gradient(90deg,#65b1bc22 1px,transparent 1px);
+    background-size:40px 40px;
+}
+
+#croCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+.croInfo{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    color:#8b999e;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.croInfo span{
+    color:#9fe4ef;
+}
+
+.croPower{
+    display:flex;
+    justify-content:center;
+    margin-top:16px;
+}
+
+#croPowerBtn{
+    padding:12px 24px;
+    min-width:150px;
+    border:0;
+    border-radius:5px;
+    background:#293338;
+    color:#aaa;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+#croPowerBtn.on{
+    background:#5bd29d;
+    color:#03100a;
+}
+
+/* =========================================================
+   AM
+========================================================= */
+
+.waveBox{
+    position:relative;
+    height:125px;
+    margin-bottom:12px;
+    overflow:hidden;
+    border:1px solid #ffffff15;
+    border-radius:8px;
+    background:#040f14ee;
+}
+
+.waveLabel{
+    position:absolute;
+    left:14px;
+    top:10px;
+    z-index:2;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:#888;
+}
+
+.waveBox canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+#amCanvas{
+    opacity:0;
+    transition:.8s;
+}
+
+#amCanvas.active{
+    opacity:1;
+}
+
+/* =========================================================
+   MENTOR
+========================================================= */
+
+.mentorPath{
+    height:150px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.mentorNode{
+    width:110px;
+    height:75px;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    border:1px solid #9fe4ef44;
+    border-radius:8px;
+    background:#06151bee;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.mentorArrow{
+    flex:1;
+    height:2px;
+    background:#9fe4ef44;
+}
+
+#noiseBox{
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #e6787844;
+    border-radius:8px;
+    background:#5a1e1e22;
+    color:#e69a9a;
+    font-size:9px;
+    font-weight:900;
+}
+
+/* =========================================================
+   STORY
+========================================================= */
+
+#story{
+    position:fixed;
+    inset:0;
+    z-index:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+    text-align:center;
+    background:radial-gradient(circle,#193c48f2,#020609 78%);
+    opacity:0;
+    visibility:hidden;
+    transition:.7s;
+}
+
+#story.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.storyBox{
+    width:min(850px,92vw);
+}
+
+.storySmall{
+    color:#d9a15d;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:6px;
+}
+
+.storyTitle{
+    margin:0 0 20px;
+    font-size:clamp(40px,7vw,90px);
+    line-height:.88;
+    letter-spacing:-4px;
+}
+
+.storyText{
+    max-width:750px;
+    margin:auto;
+    color:#aab4b7;
+    font-size:15px;
+    line-height:1.9;
+}
+
+.storyText strong{
+    color:#fff;
+}
+
+/* Story kicker labels intentionally hidden.
+   The cinematic phase title system remains intact. */
+.storySmall{
+    display:none !important;
+}
+
+/* =========================================================
+   CHESS
+========================================================= */
+
+#chess{
+    position:fixed;
+    inset:0;
+    z-index:700;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+        radial-gradient(circle,#1a3038,#020609 78%);
+    opacity:0;
+    visibility:hidden;
+    transition:.7s;
+}
+
+#chess.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.chessBox{
+    width:min(600px,94vw);
+    max-height:96vh;
+    overflow:hidden;
+    padding:8px 0;
+}
+
+#chess .chessBox{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#chess .chessDesc{margin-bottom:4px}
+#chess #board{width:min(360px,62vh,76vw);height:min(360px,62vh,76vw);margin:10px auto 8px}
+#chess #checkmate{font-size:clamp(34px,5vw,58px)}
+#chess #chessContinue{margin-top:7px;margin-bottom:4px}
+
+.chessSmall{
+    color:#d9a15d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+.chessTitle{
+    margin:10px 0;
+    font-size:clamp(30px,5vw,55px);
+}
+
+.chessDesc{
+    color:#999;
+    font-size:10px;
+    line-height:1.6;
+}
+
+/* =========================================================
+   CHESS BOARD
+========================================================= */
+
+#board{
+    width:min(430px,76vw);
+    height:min(430px,76vw);
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:repeat(8,1fr);
+    grid-template-rows:repeat(8,1fr);
+    border:5px solid #8b6847;
+    box-shadow:0 25px 70px #000b;
+}
+
+.square{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:0;
+    padding:0;
+    font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols 2",serif;
+    font-size:clamp(25px,5vw,50px);
+    line-height:1;
+    cursor:pointer;
+}
+
+.square.light{background:#e5cda7}
+.square.dark{background:#765538}
+
+.square.queen{
+    box-shadow:inset 0 0 0 4px #d9a15d;
+}
+
+.square.selected{
+    box-shadow:
+        inset 0 0 0 5px #d9a15d,
+        inset 0 0 25px #d9a15d66;
+}
+
+.square.target{
+    box-shadow:inset 0 0 0 3px #5bd29d;
+}
+
+.square.mate{
+    box-shadow:
+        inset 0 0 0 5px #5bd29d,
+        inset 0 0 30px #5bd29d66;
+}
+
+#chessMsg{
+    min-height:20px;
+    color:#aaa;
+    font-size:10px;
+}
+
+#checkmate{
+    opacity:0;
+    transform:scale(.7);
+    color:#d9a15d;
+    font-size:clamp(38px,7vw,70px);
+    font-weight:950;
+    letter-spacing:5px;
+    transition:.7s;
+}
+
+#checkmate.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+#chessContinue{
+    margin-top:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.5s;
+}
+
+#chessContinue.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* =========================================================
+   PHASE 6 — ANTENNA
+========================================================= */
+
+#antenna{
+    position:fixed;
+    inset:0;
+    z-index:500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.7s;
+    background:
+        radial-gradient(circle at 50% 42%,rgba(22,65,77,.7),transparent 52%);
+}
+
+#antenna.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.antennaScene{
+    position:relative;
+    width:min(1180px,94vw);
+    height:100vh;
+    max-height:none;
+    overflow:visible;
+}
+
+/* =========================================================
+   ANTENNA VISUAL
+========================================================= */
+
+.antennaDish{
+    position:absolute;
+    left:50%;
+    top:190px;
+    width:210px;
+    height:210px;
+    transform:translateX(-50%);
+    border:7px solid #aeb9bc;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 62% 35%,#748186,#253136 62%,#0c1215 100%);
+    box-shadow:
+        0 0 60px rgba(159,228,239,.12),
+        inset 0 0 40px #0008;
+    z-index:3;
+}
+
+.antennaDish:before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:155px;
+    height:2px;
+    transform:translate(-50%,-50%) rotate(-24deg);
+    background:#d9a15d;
+    box-shadow:0 0 15px #d9a15d;
+}
+
+.antennaDish:after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:10px;
+    height:10px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:#ffd27a;
+    box-shadow:0 0 25px #d9a15d;
+}
+
+.antennaTower{
+    position:absolute;
+    left:50%;
+    top:400px;
+    width:6px;
+    height:110px;
+    transform:translateX(-50%);
+    background:linear-gradient(#cdd5d7,#455258);
+    z-index:2;
+}
+
+.antennaTower:before{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:260px;
+    height:2px;
+    transform:translateX(-50%);
+    background:#67757a;
+}
+
+.antennaArm{
+    position:absolute;
+    left:50%;
+    top:425px;
+    width:190px;
+    height:2px;
+    transform:translateX(-50%) rotate(-17deg);
+    background:#879398;
+}
+
+.antennaArm:nth-of-type(2){
+    top:452px;
+    width:165px;
+    transform:translateX(-50%) rotate(17deg);
+}
+
+.rfWave{
+    position:absolute;
+    left:calc(50% + 80px);
+    top:205px;
+    width:330px;
+    height:170px;
+    border-top:1px solid #9fe4ef45;
+    border-right:1px solid #9fe4ef45;
+    border-radius:0 100% 0 0;
+    transform:rotate(-17deg);
+    opacity:.35;
+    animation:rfPulse 2.5s ease-in-out infinite;
+}
+
+.rfWave:nth-of-type(4){
+    width:430px;
+    height:225px;
+    opacity:.2;
+    animation-delay:.5s;
+}
+
+.rfWave:nth-of-type(5){
+    width:540px;
+    height:280px;
+    opacity:.12;
+    animation-delay:1s;
+}
+
+@keyframes rfPulse{
+    0%,100%{
+        opacity:.08;
+        transform:rotate(-17deg) scale(.95);
+    }
+    50%{
+        opacity:.5;
+        transform:rotate(-17deg) scale(1);
+    }
+}
+
+/* =========================================================
+   ANTENNA TITLE — FIXED POSITION
+========================================================= */
+
+.antennaHeader{
+    position:absolute;
+    top:18px;
+    left:0;
+    right:0;
+    z-index:10;
+    text-align:center;
+}
+
+.antennaSmall{
+    color:#d9a15d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+.antennaTitle{
+    margin:10px auto 0;
+    max-width:1050px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(38px,5.2vw,70px);
+    line-height:.95;
+    font-weight:700;
+    letter-spacing:clamp(1px,.25vw,5px);
+    text-transform:uppercase;
+    background:linear-gradient(105deg,#9b5b0c 0%,#f4c85c 18%,#fffbe0 34%,#d79b30 52%,#fff2a0 70%,#a9630e 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 4px 16px rgba(0,0,0,.55);
+    animation:goldSweep 4s linear infinite;
+}
+
+/* =========================================================
+   ANTENNA SIDE DATA
+========================================================= */
+
+.antennaData{
+    position:absolute;
+    top:225px;
+    right:18px;
+    width:190px;
+    z-index:10;
+    padding:17px;
+    border:1px solid #9fe4ef22;
+    border-radius:7px;
+    background:#031015dd;
+    backdrop-filter:blur(8px);
+}
+
+.dataTitle{
+    color:#d9a15d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+.dataRow{
+    display:flex;
+    justify-content:space-between;
+    margin:9px 0;
+    color:#7f8c90;
+    font-size:8px;
+}
+
+.dataRow span{
+    color:#d6dde0;
+}
+
+/* spectrum */
+
+.spectrum{
+    position:absolute;
+    left:18px;
+    top:225px;
+    width:190px;
+    height:125px;
+    z-index:10;
+    padding:12px;
+    border:1px solid #9fe4ef22;
+    background:#031015dd;
+}
+
+.spectrumTitle{
+    color:#d9a15d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.bars{
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:12px;
+    height:75px;
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+}
+
+.bar{
+    flex:1;
+    min-width:2px;
+    background:#39b9db;
+    box-shadow:0 0 8px #39b9db55;
+    animation:spectrum .9s ease-in-out infinite alternate;
+}
+
+.bar:nth-child(2n){
+    animation-delay:.12s;
+}
+
+.bar:nth-child(3n){
+    animation-delay:.24s;
+}
+
+@keyframes spectrum{
+    from{transform:scaleY(.55)}
+    to{transform:scaleY(1)}
+}
+
+/* =========================================================
+   ANTENNA CONTENT — BELOW TITLE, NO OVERLAP
+========================================================= */
+
+.antennaContent{
+    position:absolute;
+    left:50%;
+    top:525px;
+    width:min(760px,72vw);
+    transform:translateX(-50%);
+    z-index:15;
+    text-align:center;
+}
+
+.researcherWord{
+    margin:0 0 18px;
+    font-size:clamp(28px,3.8vw,48px);
+    line-height:1;
+    font-weight:950;
+    letter-spacing:clamp(1px,.16vw,3px);
+    color:#fff;
+    text-shadow:0 0 25px rgba(255,255,255,.12);
+}
+
+.antennaDesc{
+    max-width:650px;
+    margin:auto;
+    color:#aab5b8;
+    font-size:12px;
+    line-height:1.55;
+}
+
+#antennaContinue{
+    display:inline-flex;
+    margin-top:14px;
+    position:relative;
+    z-index:20;
+}
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+#final{
+    position:fixed;
+    inset:0;
+    z-index:850;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    text-align:center;
+    background:
+        radial-gradient(circle,#203d46,#020608 78%);
+    opacity:0;
+    visibility:hidden;
+    transition:1.2s;
+}
+
+#final.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.finalCard{
+    width:min(980px,94vw);
+    max-height:92vh;
+    overflow:auto;
+    padding:42px 35px;
+    border:1px solid #d9a15d35;
+    background:
+        linear-gradient(145deg,#081319f5,#03080bf5);
+    box-shadow:
+        0 35px 100px #000b,
+        inset 0 0 70px #d9a15d08;
+    animation:cardIn 1.2s ease;
+}
+
+@keyframes cardIn{
+    from{
+        opacity:0;
+        transform:scale(.94) translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.finalSmall{
+    color:#d9a15d;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:6px;
+}
+
+.finalHeading{
+    margin:17px 0 5px;
+    font-size:clamp(38px,6vw,82px);
+    line-height:.85;
+    letter-spacing:-4px;
+}
+
+/* =========================================================
+   EXTREME GOLD SHINE
+========================================================= */
+
+.finalNameLabel{
+    margin-top:18px;
+    color:#f4c85c;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:7px;
+    text-transform:uppercase;
+    text-shadow:0 0 12px rgba(244,200,92,.25);
+}
+
+.finalName{
+    position:relative;
+    display:inline-block;
+    margin:18px 0 26px;
+    padding:8px 22px 14px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(32px,5vw,74px);
+    font-weight:700;
+    letter-spacing:clamp(3px,.65vw,9px);
+    line-height:1;
+    text-transform:uppercase;
+    white-space:nowrap;
+    text-align:center;
+    background:linear-gradient(180deg,#fff6c9 0%,#f4c85c 28%,#d99b32 52%,#ffe89a 76%,#f7c95d 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 12px rgba(244,200,92,.28),0 0 30px rgba(244,200,92,.18);
+    filter:drop-shadow(0 0 10px rgba(244,200,92,.16));
+    animation:nameGlow 2.8s ease-in-out infinite;
+}
+
+.finalName:before{
+    content:"";
+    position:absolute;
+    left:7%;
+    right:7%;
+    bottom:-10px;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#f4c85c 20%,#fff0a6 50%,#f4c85c 80%,transparent);
+    box-shadow:0 0 14px rgba(244,200,92,.35);
+}
+
+.finalName:after{
+    content:"";
+    display:none;
+    position:absolute;
+    left:50%;
+    bottom:-18px;
+    transform:translateX(-50%);
+    color:#ffe49a;
+    font-size:12px;
+    text-shadow:0 0 12px rgba(244,200,92,.65);
+}
+
+@keyframes nameGlow{
+    0%,100%{
+        transform:scale(1);
+        filter:drop-shadow(0 0 7px rgba(244,200,92,.12));
+    }
+    50%{
+        transform:scale(1.012);
+        filter:drop-shadow(0 0 18px rgba(244,200,92,.28));
+    }
+}
+
+.finalText{
+    max-width:770px;
+    margin:auto;
+    color:#adb6b9;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.finalQuote{
+    margin-top:25px;
+    font-size:clamp(17px,2.3vw,28px);
+    font-weight:900;
+    line-height:1.5;
+}
+
+.finalQuote span{
+    color:#9fe4ef;
+}
+
+.finalDept{
+    margin-top:28px;
+    color:#8d9a9e;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:4px;
+    line-height:1.9;
+}
+
+.finalDept .departmentHighlight{
+    font-size:clamp(14px,2vw,21px);
+    letter-spacing:clamp(2px,.35vw,5px);
+    font-weight:950;
+}
+
+#replayBtn{
+    margin-top:25px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:750px){
+
+    #top{
+        left:10px;
+        right:10px;
+        font-size:6px;
+    }
+
+    .departmentBrand{
+        letter-spacing:2px;
+    }
+
+    .interface{
+        left:5vw;
+        width:90vw;
+    }
+
+    #panel{
+        width:82vw;
+        right:9vw;
+        bottom:3vh;
+        max-height:57vh;
+    }
+
+    .node{
+        width:80px;
+        height:60px;
+        font-size:7px;
+    }
+
+    .mentorNode{
+        width:75px;
+        height:60px;
+        font-size:7px;
+    }
+
+    .antennaData,
+    .spectrum{
+        display:none;
+    }
+
+    .antennaScene{
+        width:100vw;
+        height:100vh;
+    }
+
+    .antennaDish{
+        top:145px;
+        width:155px;
+        height:155px;
+    }
+
+    .antennaTower{
+        top:295px;
+        height:75px;
+    }
+
+    .antennaContent{
+        width:90vw;
+        top:445px;
+    }
+
+    .researcherWord{
+        font-size:34px;
+        margin-bottom:14px;
+    }
+
+    .antennaTitle{
+        font-size:clamp(32px,9vw,48px);
+        letter-spacing:1px;
+    }
+
+    .antennaDesc{
+        font-size:11px;
+        line-height:1.4;
+    }
+
+    #antennaContinue{
+        margin-top:12px;
+        padding:12px 18px;
+    }
+
+    #chess .chessBox{width:94vw;max-height:98vh}
+    #chess #board{width:min(330px,54vh,82vw);height:min(330px,54vh,82vw);margin:8px auto 6px}
+    #chess .chessTitle{margin:6px 0}
+    #chess .chessDesc{font-size:9px}
+    #chess #checkmate{font-size:34px;letter-spacing:3px}
+
+    .finalCard{
+        padding:28px 18px;
+    }
+
+    .finalNameLabel{
+        font-size:8px;
+        letter-spacing:4px;
+    }
+
+    .finalDept{
+        font-size:10px;
+        letter-spacing:2.5px;
+    }
+
+    .finalDept .departmentHighlight{
+        font-size:clamp(12px,4vw,16px);
+        letter-spacing:2px;
+    }
+
+    .finalName{
+        white-space:normal;
+        max-width:100%;
+        letter-spacing:3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="world"></div>
+<div id="vignette"></div>
+<div id="pixelTransition"></div>
+
+<div id="top">
+    <div class="departmentBrand">ELECTRONICS &amp; COMMUNICATION ENGINEERING</div>
+    <div id="phaseNumber">PHASE 01 / 06</div>
+</div>
+
+<div id="phaseWord">
+    <div id="phaseSmall">PHASE 01</div>
+    <div id="phaseMain">PATIENCE</div>
+    <div id="phaseLine"></div>
+</div>
+
+<div id="phaseReveal">
+    <div>
+        <div id="revealSmall" class="phaseRevealSmall"></div>
+        <div id="revealTitle" class="phaseRevealTitle"></div>
+        <div class="phaseRevealLine"></div>
+    </div>
+</div>
+
+<!-- INTRO -->
+
+<div id="intro">
+    <div>
+        <div class="introSmall">AN INTERACTIVE FAREWELL</div>
+
+        <h1 class="introTitle">
+            THE<br>
+            <span>SIGNAL.</span>
+        </h1>
+
+        <div class="introText">
+            Six phases.<br>
+            Six qualities.<br>
+            One journey that does not end with goodbye.
+        </div>
+
+        <button id="startBtn" class="startBtn">
+            START THE JOURNEY →
+        </button>
+    </div>
+</div>
+
+<div id="hud">
+    INTERACT WITH THE SYSTEM TO CONTINUE
+</div>
+
+<!-- PHASE 1 -->
+
+<div id="signal" class="interface">
+
+    <div id="sender" class="node">
+        SOURCE<br>/ SENDER
+    </div>
+
+    <div id="channel" class="node">
+        CHANNEL
+    </div>
+
+    <div id="receiver" class="node">
+        RECEIVER<br>/ OUTPUT
+    </div>
+
+    <div id="signalLine1" class="signalLine"></div>
+    <div id="signalLine2" class="signalLine"></div>
+    <div id="signalDot"></div>
+
+</div>
+
+<!-- PHASE 2 -->
+
+<div id="cro" class="interface">
+
+    <div class="croBody">
+
+        <div class="croScreen">
+            <div class="croGrid"></div>
+            <canvas id="croCanvas"></canvas>
+        </div>
+
+        <div class="croInfo">
+            <div>VOLTS/DIV: <span>2 V</span></div>
+            <div>TIME/DIV: <span>1 ms</span></div>
+            <div>Vpp: <span>?</span></div>
+        </div>
+
+        <div class="croPower">
+            <button id="croPowerBtn">POWER OFF</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PHASE 3 -->
+
+<div id="am" class="interface">
+
+    <div class="waveBox">
+        <div class="waveLabel">MESSAGE SIGNAL</div>
+        <canvas id="messageCanvas"></canvas>
+    </div>
+
+    <div class="waveBox">
+        <div class="waveLabel">CARRIER SIGNAL</div>
+        <canvas id="carrierCanvas"></canvas>
+    </div>
+
+    <div class="waveBox">
+        <div id="amLabel" class="waveLabel">
+            MODULATED OUTPUT — WAITING
+        </div>
+        <canvas id="amCanvas"></canvas>
+    </div>
+
+</div>
+
+<!-- PHASE 4 -->
+
+<div id="mentor" class="interface">
+
+    <div class="mentorPath">
+
+        <div class="mentorNode">
+            YOUNG<br>FACULTY
+        </div>
+
+        <div class="mentorArrow"></div>
+
+        <div class="mentorNode">
+            GUIDANCE
+        </div>
+
+        <div class="mentorArrow"></div>
+
+        <div class="mentorNode">
+            CONFIDENCE
+        </div>
+
+        <div class="mentorArrow"></div>
+
+        <div class="mentorNode">
+            GROWTH
+        </div>
+
+    </div>
+
+    <div id="noiseBox">
+        ⚠ SIGNAL DISTORTED
+    </div>
+
+</div>
+
+<!-- QUESTION PHASE TITLE -->
+
+<div id="questionPhaseTitle" aria-hidden="true">
+    <span id="questionPhaseKicker" class="questionPhaseKicker">PHASE 01</span>
+    <span id="questionPhaseName" class="questionPhaseName">COMMUNICATION</span>
+</div>
+
+<!-- PANEL -->
+
+<div id="panel">
+
+    <div id="panelSmall" class="panelSmall"></div>
+
+    <h2 id="panelTitle"></h2>
+
+    <div id="panelText"></div>
+
+    <div id="options"></div>
+
+    <div id="feedback"></div>
+
+</div>
+
+<!-- STORY -->
+
+<div id="story">
+
+    <div class="storyBox">
+
+        <div id="storySmall" class="storySmall" aria-hidden="true"></div>
+
+        <h1 id="storyTitle" class="storyTitle"></h1>
+
+        <div id="storyText" class="storyText"></div>
+
+        <button id="storyContinue" class="continueBtn">
+            CONTINUE →
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CHESS -->
+
+<div id="chess">
+
+    <div class="chessBox">
+
+        <div class="chessSmall">
+            PHASE 05 • THE STRATEGIST
+        </div>
+
+        <h2 class="chessTitle">
+            ONE MOVE.
+        </h2>
+
+        <div class="chessDesc">
+            <b>WHAT THIS QUESTION IS ABOUT</b><br>
+            Applying strategy, foresight and precision to find
+            the single move that delivers checkmate.<br><br>
+            Patience. Precision. Foresight.<br>
+            Find the one winning move.
+        </div>
+
+        <div id="board"></div>
+
+        <div id="chessMsg">
+            Select the Black Queen on e5.
+        </div>
+
+        <div id="checkmate">
+            CHECKMATE
+        </div>
+
+        <button id="chessContinue" class="continueBtn">
+            CONTINUE →
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PHASE 6 -->
+
+<div id="antenna">
+
+    <div class="antennaScene">
+
+        <!-- Header is separated from researcher content -->
+        <div class="antennaHeader">
+
+            <div class="antennaSmall">
+                PHASE 06 • THE NEXT FREQUENCY
+            </div>
+
+            <div class="antennaTitle">
+                THE NEXT FREQUENCY
+            </div>
+
+        </div>
+
+        <!-- antenna -->
+
+        <div class="antennaDish"></div>
+
+        <div class="antennaTower"></div>
+
+        <div class="antennaArm"></div>
+        <div class="antennaArm"></div>
+
+        <div class="rfWave"></div>
+        <div class="rfWave"></div>
+        <div class="rfWave"></div>
+
+        <!-- spectrum -->
+
+        <div class="spectrum">
+
+            <div class="spectrumTitle">
+                FREQUENCY SPECTRUM
+            </div>
+
+            <div class="bars">
+
+                <div class="bar" style="height:20%"></div>
+                <div class="bar" style="height:35%"></div>
+                <div class="bar" style="height:48%"></div>
+                <div class="bar" style="height:31%"></div>
+                <div class="bar" style="height:58%"></div>
+                <div class="bar" style="height:72%"></div>
+                <div class="bar" style="height:45%"></div>
+                <div class="bar" style="height:83%"></div>
+                <div class="bar" style="height:60%"></div>
+                <div class="bar" style="height:95%"></div>
+                <div class="bar" style="height:70%"></div>
+                <div class="bar" style="height:48%"></div>
+
+            </div>
+
+        </div>
+
+        <!-- antenna parameters -->
+
+        <div class="antennaData">
+
+            <div class="dataTitle">
+                ANTENNA PARAMETERS
+            </div>
+
+            <div class="dataRow">
+                FREQUENCY
+                <span>2.45 GHz</span>
+            </div>
+
+            <div class="dataRow">
+                GAIN
+                <span>15.2 dBi</span>
+            </div>
+
+            <div class="dataRow">
+                BANDWIDTH
+                <span>200 MHz</span>
+            </div>
+
+            <div class="dataRow">
+                POLARIZATION
+                <span>LINEAR</span>
+            </div>
+
+            <div class="dataRow">
+                EFFICIENCY
+                <span>78%</span>
+            </div>
+
+        </div>
+
+        <!-- RESEARCHER CONTENT -->
+        <!-- This is deliberately BELOW the antenna graphic -->
+
+        <div class="antennaContent">
+
+            <div class="researcherWord">
+                THE RESEARCHER.
+            </div>
+
+            <div class="antennaDesc">
+
+                From communication systems to antenna design,
+                the next chapter is already waiting.
+
+                <br><br>
+
+                Research does not end when one chapter closes.
+                It simply finds a new frequency.
+
+            </div>
+
+            <button id="antennaContinue" class="continueBtn">
+                TUNE THE NEXT FREQUENCY →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FINAL -->
+
+<div id="final">
+
+    <div class="finalCard">
+
+        <div class="finalSmall">
+            FROM THE ENTIRE DEPARTMENT
+        </div>
+
+        <h1 class="finalHeading">
+            THANK YOU,<br>SIR.
+        </h1>
+
+        <div class="finalNameLabel">
+            PROGRAM HEAD
+        </div>
+
+        <div class="finalName">
+            DR. J. RAJESHWAR GOUD
+        </div>
+
+        <div class="finalText">
+
+            You were never just a Program Head.
+
+            <br><br>
+
+            You became a mentor, a guide,
+            a researcher and a colleague.
+
+            <br><br>
+
+            Your patience with the staff,
+            your dedication to work,
+            your passion for research,
+            and the guidance you gave
+            to young faculty have all become
+            part of our department's journey.
+
+            <br><br>
+
+            You leave the chair,
+            but not the influence you created.
+
+        </div>
+
+        <div class="finalQuote">
+            <span>May every new horizon open bright,</span><br>
+            And may your next great chapter rise to greater height.
+        </div>
+
+        <div class="finalQuote">
+            May every dream you carry take flight,<br>
+            And may your path be filled with purpose and light.
+        </div>
+
+        <div class="finalDept">
+
+            WITH GRATITUDE<br>
+            THE ENTIRE DEPARTMENT OF<br>
+            <span class="departmentHighlight">ELECTRONICS AND COMMUNICATION ENGINEERING</span>
+
+        </div>
+
+        <button id="replayBtn" class="replayBtn">
+            EXPERIENCE AGAIN ↻
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let phase=1;
+let croOn=false;
+let amDone=false;
+let queenSelected=false;
+let checkmateDone=false;
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const intro=document.getElementById("intro");
+const startBtn=document.getElementById("startBtn");
+const hud=document.getElementById("hud");
+
+const phaseNumber=document.getElementById("phaseNumber");
+const phaseWord=document.getElementById("phaseWord");
+const phaseSmall=document.getElementById("phaseSmall");
+const phaseMain=document.getElementById("phaseMain");
+
+const phaseReveal=document.getElementById("phaseReveal");
+const revealSmall=document.getElementById("revealSmall");
+const revealTitle=document.getElementById("revealTitle");
+
+const signal=document.getElementById("signal");
+const signalDot=document.getElementById("signalDot");
+
+const cro=document.getElementById("cro");
+const croPowerBtn=document.getElementById("croPowerBtn");
+
+const am=document.getElementById("am");
+const mentor=document.getElementById("mentor");
+
+const panel=document.getElementById("panel");
+const panelSmall=document.getElementById("panelSmall");
+const panelTitle=document.getElementById("panelTitle");
+const panelText=document.getElementById("panelText");
+const options=document.getElementById("options");
+const feedback=document.getElementById("feedback");
+
+const questionPhaseTitle=document.getElementById("questionPhaseTitle");
+const questionPhaseKicker=document.getElementById("questionPhaseKicker");
+const questionPhaseName=document.getElementById("questionPhaseName");
+
+const story=document.getElementById("story");
+const storySmall=document.getElementById("storySmall");
+const storyTitle=document.getElementById("storyTitle");
+const storyText=document.getElementById("storyText");
+const storyContinue=document.getElementById("storyContinue");
+
+const chess=document.getElementById("chess");
+const board=document.getElementById("board");
+const chessMsg=document.getElementById("chessMsg");
+const checkmate=document.getElementById("checkmate");
+const chessContinue=document.getElementById("chessContinue");
+
+const antenna=document.getElementById("antenna");
+const antennaContinue=document.getElementById("antennaContinue");
+
+const final=document.getElementById("final");
+
+
+/* =========================================================
+   PHASE DATA
+========================================================= */
+
+const phaseData={
+    1:["COMMUNICATION","PATIENCE"],
+    2:["DEDICATION","THE DEDICATION"],
+    3:["RESEARCH","THE RESEARCHER"],
+    4:["MENTORSHIP","THE MENTOR"],
+    5:["STRATEGY","THE STRATEGIST"],
+    6:["THE NEXT CHAPTER","THE NEXT FREQUENCY"]
+};
+
+
+/* =========================================================
+   PHASE
+========================================================= */
+
+function setPhase(n){
+
+    phase=n;
+
+    phaseNumber.textContent=
+        "PHASE "+String(n).padStart(2,"0")+" / 06";
+
+    phaseSmall.textContent=
+        "PHASE "+String(n).padStart(2,"0");
+
+    phaseMain.textContent=
+        phaseData[n][1];
+
+    phaseWord.classList.remove("show");
+
+    setTimeout(()=>{
+        phaseWord.classList.add("show");
+    },150);
+}
+
+
+function transitionTo(n,callback){
+
+    setPhase(n);
+
+    /* No global title/line reveal during transitions.
+       The destination phase renders its own interface. */
+    phaseReveal.classList.remove("show");
+    phaseWord.classList.remove("show");
+
+    requestAnimationFrame(()=>{
+        callback();
+    });
+}
+
+
+/* =========================================================
+   PIXEL TRANSITION
+========================================================= */
+
+function pixelTransition(){
+
+    return new Promise(resolve=>{
+
+        const holder=document.getElementById("pixelTransition");
+
+        holder.innerHTML="";
+
+        for(let i=0;i<280;i++){
+
+            const p=document.createElement("div");
+
+            p.className="pixel";
+
+            p.style.left=Math.random()*100+"%";
+            p.style.top=Math.random()*100+"%";
+
+            holder.appendChild(p);
+        }
+
+        holder.classList.add("active");
+
+        [...holder.children].forEach(p=>{
+
+            setTimeout(()=>{
+
+                p.style.opacity=.25+Math.random()*.75;
+
+                p.style.transform=
+                    "translate("+
+                    ((Math.random()-.5)*200)+
+                    "px,"+
+                    ((Math.random()-.5)*200)+
+                    "px) scale("+
+                    (1+Math.random()*2)+
+                    ")";
+
+            },Math.random()*350);
+
+        });
+
+        setTimeout(()=>{
+
+            [...holder.children].forEach(p=>{
+                p.style.opacity="0";
+            });
+
+            setTimeout(()=>{
+
+                holder.classList.remove("active");
+                holder.innerHTML="";
+
+                resolve();
+
+            },500);
+
+        },800);
+
+    });
+}
+
+
+/* =========================================================
+   HIDE INTERFACES
+========================================================= */
+
+function hideAll(){
+
+    questionPhaseTitle.classList.remove("show");
+
+    signal.classList.remove("show");
+    cro.classList.remove("show");
+    am.classList.remove("show");
+    mentor.classList.remove("show");
+    panel.classList.remove("show");
+}
+
+
+/* =========================================================
+   PANEL
+========================================================= */
+
+function showPanel(small,title,text){
+
+    /* Keep the question phase name clearly at the top-middle.
+       It appears only while a question interface is active. */
+    if(phase>=1 && phase<=5){
+        questionPhaseKicker.textContent=
+            "PHASE "+String(phase).padStart(2,"0");
+        questionPhaseName.textContent=phaseData[phase][0];
+        questionPhaseTitle.classList.add("show");
+    }
+
+    panelSmall.textContent=small;
+    panelTitle.textContent=title;
+    panelText.innerHTML=text;
+
+    options.innerHTML="";
+    feedback.textContent="";
+
+    panel.classList.add("show");
+}
+
+
+function addOption(text,fn){
+
+    const b=document.createElement("button");
+
+    b.className="option";
+    b.textContent=text;
+    b.onclick=fn;
+
+    options.appendChild(b);
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+startBtn.onclick=()=>{
+
+    intro.classList.add("hide");
+    hud.classList.add("show");
+
+    setPhase(1);
+
+    setTimeout(phase1,700);
+};
+
+
+/* =========================================================
+   PHASE 1
+========================================================= */
+
+function phase1(){
+
+    hideAll();
+
+    signal.classList.add("show");
+    signalDot.classList.add("active");
+
+    showPanel(
+        "PHASE 01 • COMMUNICATION",
+        "THE SIGNAL.",
+        `
+        <b>WHAT THIS QUESTION IS ABOUT</b><br>
+        Tracing the basic signal path in a communication system —
+        from source to receiver.
+
+        <br><br>
+
+        Every communication system begins
+        with a source.
+
+        <br><br>
+
+        Establish the correct signal path.
+        `
+    );
+
+    addOption(
+        "SOURCE → TRANSMITTER → CHANNEL → RECEIVER",
+        ()=>{
+            feedback.textContent=
+                "SIGNAL PATH ESTABLISHED ✓";
+
+            setTimeout(()=>showStory(1),7000);
+        }
+    );
+
+    addOption(
+        "RECEIVER → CHANNEL → TRANSMITTER → SOURCE",
+        ()=>{
+            feedback.textContent=
+                "✕ THE SIGNAL MUST BEGIN AT THE SOURCE.";
+        }
+    );
+
+    addOption(
+        "CHANNEL → RECEIVER → SOURCE → TRANSMITTER",
+        ()=>{
+            feedback.textContent=
+                "✕ TRACE THE SIGNAL FROM ITS ORIGIN.";
+        }
+    );
+}
+
+
+/* =========================================================
+   STORIES
+========================================================= */
+
+const stories={
+
+1:{
+    small:"AFTER THE SIGNAL",
+    title:"A SIGNAL THAT CONNECTS.",
+    text:`
+        Some people communicate through words.
+
+        <br><br>
+
+        Some communicate through their actions.
+
+        <br><br>
+
+        His patience with staff,
+        and ability to connect with people
+        made communication more than a subject.
+
+        <br><br>
+
+        <strong>
+        A good signal reaches its destination.
+        A good communicator reaches people.
+        </strong>
+    `
+},
+
+2:{
+    small:"",
+    title:"DEDICATION IN THE DETAILS.",
+    text:`
+        Dedication is often found
+        in the details nobody notices.
+
+        <br><br>
+
+        The patience to keep working.
+        The discipline to keep improving.
+        The commitment to keep showing up.
+
+        <br><br>
+
+        <strong>
+        That quiet dedication has always
+        been part of the journey.
+        </strong>
+    `
+},
+
+3:{
+    small:"AFTER THE MODULATION",
+    title:"THE RESEARCHER.",
+    text:`
+        Curiosity becomes powerful
+        when it turns into research.
+
+        <br><br>
+
+        Questions become investigation.
+        Investigation becomes knowledge.
+        Knowledge becomes contribution.
+
+        <br><br>
+
+        Papers, ideas and research become
+        signals that travel much farther
+        than expected.
+
+        <br><br>
+
+        <strong>
+        The next frequency is already waiting.
+        </strong>
+    `
+},
+
+4:{
+    small:"AFTER THE CONNECTION",
+    title:"THE MENTOR.",
+    text:`
+        A mentor does not simply give answers.
+
+        <br><br>
+
+        A mentor gives another person
+        the confidence to find their own.
+
+        <br><br>
+
+        His guidance to young faculty
+        has helped ideas move from
+        uncertainty toward clarity.
+
+        <br><br>
+
+        <strong>
+        The strongest signal is the one
+        that continues after the sender leaves.
+        </strong>
+    `
+},
+
+5:{
+    small:"AFTER CHECKMATE",
+    title:"THE STRATEGIST.",
+    text:`
+        One move.
+
+        <br><br>
+
+        But behind that one move:
+        patience, calculation,
+        observation and foresight.
+
+        <br><br>
+
+        The same qualities that make
+        a strong chess player shape
+        a thoughtful researcher and mentor.
+
+        <br><br>
+
+        <strong>
+        One move can change the board.
+        </strong>
+    `
+}
+
+};
+
+
+function showStory(n){
+
+    hideAll();
+
+    storySmall.textContent=stories[n].small;
+    storyTitle.textContent=stories[n].title;
+    storyText.innerHTML=stories[n].text;
+
+    story.classList.add("show");
+}
+
+
+storyContinue.onclick=async()=>{
+
+    story.classList.remove("show");
+
+    await pixelTransition();
+
+    if(phase===1){
+        transitionTo(2,phase2);
+        return;
+    }
+
+    if(phase===2){
+        transitionTo(3,phase3);
+        return;
+    }
+
+    if(phase===3){
+        transitionTo(4,phase4);
+        return;
+    }
+
+    if(phase===4){
+        transitionTo(5,openChess);
+        return;
+    }
+
+    if(phase===5){
+        transitionTo(6,openAntenna);
+    }
+};
+
+
+/* =========================================================
+   PHASE 2 — CRO
+========================================================= */
+
+function phase2(){
+
+    hideAll();
+
+    cro.classList.add("show");
+
+    croOn=false;
+
+    clearCanvas(document.getElementById("croCanvas"));
+
+    croPowerBtn.textContent="POWER OFF";
+    croPowerBtn.classList.remove("on");
+
+    showPanel(
+        "PHASE 02 • DEDICATION",
+        "READ THE TRACE.",
+        `
+        <b>WHAT THIS QUESTION IS ABOUT</b><br>
+        Reading a CRO waveform and using the vertical scale
+        to calculate the peak-to-peak voltage (Vpp).
+
+        <br><br>
+
+        The CRO is OFF.
+
+        <br><br>
+
+        Press the <b>POWER</b> button on the CRO below.
+
+        <br><br>
+
+        <b>VOLTS/DIV:</b> 2 V/div
+
+        <br>
+
+        <b>TIME/DIV:</b> 1 ms/div
+
+        <br><br>
+
+        Turn ON the CRO using its POWER button,
+        observe the waveform, and determine its Vpp.
+        `
+    );
+
+    addOption(
+        "Vpp = 4 V",
+        ()=>{
+            if(!croOn){
+                feedback.textContent="✕ TURN ON THE CRO FIRST.";
+                return;
+            }
+
+            feedback.textContent=
+                "✕ COUNT THE VERTICAL DIVISIONS.";
+        }
+    );
+
+    addOption(
+        "Vpp = 6 V",
+        ()=>{
+            if(!croOn){
+                feedback.textContent="✕ TURN ON THE CRO FIRST.";
+                return;
+            }
+
+            feedback.textContent="Vpp = 6 V ✓";
+
+            options.innerHTML="";
+
+            panelTitle.textContent="TRACE UNDERSTOOD.";
+
+            panelText.innerHTML=`
+                The waveform spans
+                <b>3 vertical divisions</b>.
+
+                <br><br>
+
+                3 × 2 V/div =
+                <b>6 Vpp</b>.
+
+                <br><br>
+
+                Dedication lives in the details.
+            `;
+
+            setTimeout(()=>showStory(2),7000);
+        }
+    );
+
+    addOption(
+        "Vpp = 8 V",
+        ()=>{
+            if(!croOn){
+                feedback.textContent="✕ TURN ON THE CRO FIRST.";
+                return;
+            }
+
+            feedback.textContent=
+                "✕ COUNT THE VERTICAL DIVISIONS.";
+        }
+    );
+}
+
+
+function turnOnCRO(){
+
+    croOn=true;
+
+    croPowerBtn.textContent="POWER ON ✓";
+    croPowerBtn.classList.add("on");
+
+    drawCRO();
+
+    feedback.textContent=
+        "TRACE ACTIVE — READ THE WAVEFORM ✓";
+
+    panelText.innerHTML=`
+        The CRO is now ON.
+
+        <br><br>
+
+        The trace spans exactly <b>3 vertical divisions</b> peak-to-peak.
+
+        <br><br>
+
+        <b>VOLTS/DIV:</b> 2 V/div
+
+        <br>
+
+        <b>TIME/DIV:</b> 1 ms/div
+
+        <br><br>
+
+        Count the vertical divisions
+        from peak to peak.
+    `;
+}
+
+
+croPowerBtn.onclick=()=>{
+
+    if(croOn){
+
+        croOn=false;
+
+        croPowerBtn.textContent="POWER OFF";
+        croPowerBtn.classList.remove("on");
+
+        clearCanvas(document.getElementById("croCanvas"));
+
+        feedback.textContent="CRO TURNED OFF.";
+
+    }else{
+
+        turnOnCRO();
+
+    }
+};
+
+
+/* =========================================================
+   CRO
+========================================================= */
+
+function drawCRO(){
+
+    const canvas=document.getElementById("croCanvas");
+    const rect=canvas.getBoundingClientRect();
+
+    canvas.width=Math.max(1,rect.width*2);
+    canvas.height=Math.max(1,rect.height*2);
+
+    const ctx=canvas.getContext("2d");
+
+    const w=canvas.width;
+    const h=canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    if(!croOn)return;
+
+    ctx.strokeStyle="#72d7aa";
+    ctx.lineWidth=4;
+
+    ctx.beginPath();
+
+    /* Exactly 3 vertical grid divisions peak-to-peak. */
+    const amplitude=h*(1.5/7);
+
+    for(let x=0;x<w;x++){
+
+        const t=x/w*Math.PI*8;
+
+        const y=
+            h/2+
+            Math.sin(t)*amplitude;
+
+        if(x===0){
+            ctx.moveTo(x,y);
+        }else{
+            ctx.lineTo(x,y);
+        }
+    }
+
+    ctx.stroke();
+}
+
+
+/* =========================================================
+   PHASE 3
+========================================================= */
+
+function phase3(){
+
+    hideAll();
+
+    am.classList.add("show");
+
+    amDone=false;
+
+    document.getElementById("amCanvas")
+        .classList.remove("active");
+
+    document.getElementById("amLabel")
+        .textContent="MODULATED OUTPUT — WAITING";
+
+    drawMessage();
+    drawCarrier();
+
+    showPanel(
+        "PHASE 03 • RESEARCH",
+        "CREATE THE MODULATED SIGNAL.",
+        `
+        <b>WHAT THIS QUESTION IS ABOUT</b><br>
+        Understanding amplitude modulation — combining a
+        message signal with a carrier to create an AM signal.
+
+        <br><br>
+
+        The message signal and carrier
+        are ready.
+
+        <br><br>
+
+        Select the correct operation.
+        `
+    );
+
+    addOption(
+        "AMPLITUDE MODULATION — AM",
+        ()=>{
+
+            if(amDone)return;
+
+            amDone=true;
+
+            drawAM();
+
+            document.getElementById("amCanvas")
+                .classList.add("active");
+
+            document.getElementById("amLabel")
+                .textContent="MODULATED OUTPUT — AM SIGNAL ✓";
+
+            feedback.textContent=
+                "MODULATED OUTPUT GENERATED ✓";
+
+            options.innerHTML="";
+
+            panelTitle.textContent=
+                "RESEARCH SIGNAL CREATED.";
+
+            panelText.innerHTML=`
+                The message has been impressed
+                onto the carrier.
+
+                <br><br>
+
+                Research begins with curiosity
+                and continues with persistence.
+            `;
+
+            setTimeout(()=>showStory(3),7000);
+        }
+    );
+
+    addOption(
+        "DEMODULATION",
+        ()=>{
+            feedback.textContent=
+                "✕ DEMODULATION RECOVERS THE MESSAGE AT THE RECEIVER.";
+        }
+    );
+
+    addOption(
+        "NOISE",
+        ()=>{
+            feedback.textContent=
+                "✕ NOISE DOES NOT CREATE THE AM SIGNAL.";
+        }
+    );
+}
+
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+function canvasSetup(canvas){
+
+    const rect=canvas.getBoundingClientRect();
+
+    canvas.width=Math.max(1,rect.width*2);
+    canvas.height=Math.max(1,rect.height*2);
+
+    return{
+        ctx:canvas.getContext("2d"),
+        w:canvas.width,
+        h:canvas.height
+    };
+}
+
+
+function clearCanvas(canvas){
+
+    const ctx=canvas.getContext("2d");
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+}
+
+
+function drawMessage(){
+
+    const canvas=document.getElementById("messageCanvas");
+    const d=canvasSetup(canvas);
+
+    d.ctx.strokeStyle="#79d2df";
+    d.ctx.lineWidth=3;
+
+    d.ctx.beginPath();
+
+    for(let x=0;x<d.w;x++){
+
+        const t=x/d.w*Math.PI*10;
+
+        const y=
+            d.h/2+
+            Math.sin(t)*35;
+
+        if(x===0){
+            d.ctx.moveTo(x,y);
+        }else{
+            d.ctx.lineTo(x,y);
+        }
+    }
+
+    d.ctx.stroke();
+}
+
+
+function drawCarrier(){
+
+    const canvas=document.getElementById("carrierCanvas");
+    const d=canvasSetup(canvas);
+
+    d.ctx.strokeStyle="#79d2df";
+    d.ctx.lineWidth=3;
+
+    d.ctx.beginPath();
+
+    for(let x=0;x<d.w;x++){
+
+        const t=x/d.w*Math.PI*10;
+
+        const y=
+            d.h/2+
+            Math.sin(t*8)*30;
+
+        if(x===0){
+            d.ctx.moveTo(x,y);
+        }else{
+            d.ctx.lineTo(x,y);
+        }
+    }
+
+    d.ctx.stroke();
+}
+
+
+function drawAM(){
+
+    const canvas=document.getElementById("amCanvas");
+    const d=canvasSetup(canvas);
+
+    d.ctx.strokeStyle="#ffae2b";
+    d.ctx.lineWidth=3;
+
+    d.ctx.beginPath();
+
+    for(let x=0;x<d.w;x++){
+
+        const t=x/d.w*Math.PI*10;
+
+        const envelope=
+            35+
+            Math.sin(t)*30;
+
+        const y=
+            d.h/2+
+            Math.sin(t*8)*envelope;
+
+        if(x===0){
+            d.ctx.moveTo(x,y);
+        }else{
+            d.ctx.lineTo(x,y);
+        }
+    }
+
+    d.ctx.stroke();
+}
+
+
+/* =========================================================
+   PHASE 4
+========================================================= */
+
+function phase4(){
+
+    hideAll();
+
+    mentor.classList.add("show");
+
+    document.getElementById("noiseBox").textContent=
+        "⚠ SIGNAL DISTORTED";
+
+    showPanel(
+        "PHASE 04 • MENTORSHIP",
+        "RESTORE THE SIGNAL.",
+        `
+        <b>WHAT THIS QUESTION IS ABOUT</b><br>
+        Understanding mentorship as the process that restores
+        clarity, direction and confidence.
+
+        <br><br>
+
+        The signal reaching the young faculty
+        is distorted.
+
+        <br><br>
+
+        What restores clarity?
+        `
+    );
+
+    addOption(
+        "GUIDANCE / NOISE REDUCTION",
+        ()=>{
+
+            document.getElementById("noiseBox")
+                .textContent=
+                "✓ SIGNAL CLEAR — KNOWLEDGE TRANSMITTED";
+
+            feedback.textContent=
+                "MENTORING SIGNAL RECEIVED ✓";
+
+            options.innerHTML="";
+
+            panelTitle.textContent=
+                "SIGNAL RESTORED.";
+
+            panelText.innerHTML=`
+                The right mentor does not
+                simply give answers.
+
+                <br><br>
+
+                The right mentor removes the noise
+                and helps another person find
+                the way forward.
+            `;
+
+            setTimeout(()=>showStory(4),7000);
+        }
+    );
+
+    addOption(
+        "INCREASE THE NOISE",
+        ()=>{
+            feedback.textContent=
+                "✕ THAT WOULD MAKE THE SIGNAL WORSE.";
+        }
+    );
+
+    addOption(
+        "DISCONNECT THE RECEIVER",
+        ()=>{
+            feedback.textContent=
+                "✕ THE RECEIVER NEEDS THE SIGNAL.";
+        }
+    );
+}
+
+
+/* =========================================================
+   CHESS POSITION
+========================================================= */
+
+/* BLACK KING = h6 | BLACK QUEEN = e5 | WHITE KING = g8
+   Winning move: Qe5-g7#
+   The black king on h6 protects g7. Qg7 checks Kg8 and controls
+   f8, h8, f7 and h7, leaving no legal escape. */
+
+const pieces={
+    blackKing:{file:8,rank:6},
+    queenStart:{file:5,rank:5},
+    queenMate:{file:7,rank:7},
+    whiteKing:{file:7,rank:8}
+};
+
+
+/* =========================================================
+   OPEN CHESS
+========================================================= */
+
+function openChess(){
+
+    hideAll();
+
+    chess.classList.add("show");
+
+    buildBoard();
+}
+
+
+/* =========================================================
+   BOARD
+========================================================= */
+
+function buildBoard(){
+
+    board.innerHTML="";
+
+    queenSelected=false;
+    checkmateDone=false;
+
+    checkmate.classList.remove("show");
+    chessContinue.classList.remove("show");
+
+    for(let rank=8;rank>=1;rank--){
+
+        for(let file=1;file<=8;file++){
+
+            const square=document.createElement("div");
+
+            square.className="square";
+
+            if((file+rank)%2===0){
+                square.classList.add("light");
+            }else{
+                square.classList.add("dark");
+            }
+
+            square.dataset.file=file;
+            square.dataset.rank=rank;
+
+            /* BLACK KING */
+
+            if(
+                file===pieces.blackKing.file &&
+                rank===pieces.blackKing.rank
+            ){
+                square.textContent="♚";
+            }
+
+            /* WHITE KING */
+
+            if(
+                file===pieces.whiteKing.file &&
+                rank===pieces.whiteKing.rank
+            ){
+                square.textContent="♔";
+            }
+
+            /* BLACK QUEEN */
+
+            if(
+                file===pieces.queenStart.file &&
+                rank===pieces.queenStart.rank
+            ){
+                square.textContent="♛";
+                square.classList.add("queen");
+            }
+
+            /* TARGET */
+
+            if(
+                file===pieces.queenMate.file &&
+                rank===pieces.queenMate.rank
+            ){
+                square.classList.add("target");
+            }
+
+            square.onclick=()=>chessMove(square);
+
+            board.appendChild(square);
+        }
+    }
+
+    chessMsg.textContent=
+        "Select the Black Queen on e5.";
+}
+
+
+/* =========================================================
+   CHESS MOVE
+========================================================= */
+
+function chessMove(square){
+
+    if(checkmateDone)return;
+
+    const file=Number(square.dataset.file);
+    const rank=Number(square.dataset.rank);
+
+    if(!queenSelected){
+
+        if(
+            file===pieces.queenStart.file &&
+            rank===pieces.queenStart.rank
+        ){
+
+            queenSelected=true;
+
+            square.classList.add("selected");
+
+            chessMsg.textContent=
+                "Black Queen selected. Move to g7.";
+        }
+        else{
+
+            chessMsg.textContent=
+                "Select the Black Queen on e5.";
+        }
+
+        return;
+    }
+
+    if(
+        file===pieces.queenMate.file &&
+        rank===pieces.queenMate.rank
+    ){
+
+        doCheckmate();
+
+    }else{
+
+        chessMsg.textContent=
+            "That is not the winning move.";
+
+    }
+}
+
+
+/* =========================================================
+   CHECKMATE
+========================================================= */
+
+function doCheckmate(){
+
+    checkmateDone=true;
+    queenSelected=false;
+
+    const squares=[...board.children];
+
+    const oldIndex=
+        (8-pieces.queenStart.rank)*8+
+        (pieces.queenStart.file-1);
+
+    const oldQueen=squares[oldIndex];
+
+    oldQueen.textContent="";
+    oldQueen.classList.remove("queen","selected");
+
+    const newIndex=
+        (8-pieces.queenMate.rank)*8+
+        (pieces.queenMate.file-1);
+
+    const newQueen=squares[newIndex];
+
+    newQueen.textContent="♛";
+    newQueen.classList.remove("target");
+    newQueen.classList.add("mate");
+
+    chessMsg.textContent=
+        "Qg7# — CHECKMATE.";
+
+    checkmate.classList.add("show");
+
+    setTimeout(()=>{
+        chessContinue.classList.add("show");
+    },1000);
+}
+
+
+/* =========================================================
+   CHESS → STORY
+========================================================= */
+
+chessContinue.onclick=async()=>{
+
+    chess.classList.remove("show");
+
+    await pixelTransition();
+
+    showStory(5);
+};
+
+
+/* =========================================================
+   ANTENNA
+========================================================= */
+
+function openAntenna(){
+
+    hideAll();
+
+    phaseReveal.classList.remove("show");
+    phaseWord.classList.remove("show");
+
+    antenna.classList.add("show");
+}
+
+
+/* =========================================================
+   ANTENNA → FINAL
+========================================================= */
+
+antennaContinue.onclick=async()=>{
+
+    antenna.classList.remove("show");
+
+    await pixelTransition();
+
+    finish();
+};
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+function finish(){
+
+    hideAll();
+
+    hud.classList.remove("show");
+    phaseWord.classList.remove("show");
+
+    final.classList.add("show");
+}
+
+
+/* =========================================================
+   REPLAY
+========================================================= */
+
+document.getElementById("replayBtn").onclick=()=>{
+    location.reload();
+};
+
+
+/* =========================================================
+   RESIZE
+========================================================= */
+
+window.addEventListener("resize",()=>{
+
+    if(croOn){
+        drawCRO();
+    }
+
+    if(am.classList.contains("show")){
+
+        drawMessage();
+        drawCarrier();
+
+        if(amDone){
+            drawAM();
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
+<style>
+@media(max-width:900px){
+    #questionPhaseTitle{
+        top:3.8vh;
+        width:94vw;
+    }
+    .questionPhaseKicker{
+        font-size:7px;
+        letter-spacing:4px;
+    }
+    .questionPhaseName{
+        font-size:clamp(15px,4vw,22px);
+        letter-spacing:4px;
+    }
+}
+</style>
